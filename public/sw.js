@@ -98,9 +98,15 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const data = event.notification.data || {};
   const url = data.url || `${ROOT}#/today`;
+  // The Done and Snooze buttons on a reminder: let the open app change the task without coming to the front.
+  const action = event.action;
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
       const client = list[0];
+      if (action && data.taskId && client) {
+        client.postMessage({ type: "reminder-action", action, taskId: data.taskId });
+        return;
+      }
       if (client) {
         client.focus();
         client.postMessage({ type: "open-url", url, taskId: data.taskId || null });

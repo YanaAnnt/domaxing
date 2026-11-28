@@ -8,7 +8,7 @@ import { isTypingTarget, between, withBase } from "@/lib/utils";
 import { todayKey } from "@/lib/dates";
 import { useThemeController } from "@/lib/theme";
 import { startSync, useSync } from "@/lib/sync";
-import { startReminderLoop } from "@/lib/reminders";
+import { handleReminderAction, startReminderLoop } from "@/lib/reminders";
 import { toggleComplete, deleteWithUndo } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { AppDnd } from "./dnd";
@@ -226,6 +226,10 @@ function useServiceWorker() {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     navigator.serviceWorker.register(withBase("/sw.js"), { scope: withBase("/") }).catch((e) => console.warn("[tidy] SW registration failed", e));
     const onMsg = (e: MessageEvent) => {
+      if (e.data?.type === "reminder-action" && typeof e.data.action === "string" && typeof e.data.taskId === "string") {
+        handleReminderAction(e.data.action, e.data.taskId);
+        return;
+      }
       if (e.data?.type === "open-url" && typeof e.data.url === "string") {
         const v = hashToView(e.data.url.split("#")[1] ? "#" + e.data.url.split("#")[1] : "");
         if (v) useUI.getState().navigate(v);
