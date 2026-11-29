@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "icons": "node scripts/gen-icons.mjs",
     "desktop": "node scripts/build-desktop.mjs --dir && electron . --data-dir=.desktop/data",
-    "desktop:build": "node scripts/build-desktop.mjs"
+    "desktop:build": "node scripts/build-desktop.mjs",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.10.0",
@@ -39,6 +40,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
