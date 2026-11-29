@@ -9,7 +9,8 @@ import { useSync, signIn, signUp, signOut, sendReset, syncNow, updatePassword } 
 import { cloudEnabled } from "@/lib/supabase";
 import { ACCENTS } from "@/lib/constants";
 import { useIsDark } from "@/lib/theme";
-import { notificationsSupported, requestNotificationPermission } from "@/lib/reminders";
+import { notificationsSupported, requestNotificationPermission, sendTestNotification } from "@/lib/reminders";
+import { REMINDER_CHOICES, defaultReminderOf } from "@/lib/reminder-schedule";
 import { Button, Dialog, DialogContent, Input, Segmented } from "./ui/primitives";
 import { LogoMark } from "./logo";
 import { AssistantSection, CalendarsSection, NotificationsSection } from "./assistant-settings";
@@ -19,6 +20,7 @@ export function SettingsDialog() {
   const open = useUI((s) => s.settingsOpen);
   const settings = useData((s) => s.settings);
   const update = useData((s) => s.updateSettings);
+  const defaultReminder = defaultReminderOf(settings);
   const dark = useIsDark();
   const sync = useSync();
   const fileRef = React.useRef<HTMLInputElement>(null);
@@ -151,9 +153,26 @@ export function SettingsDialog() {
             <Row label="Open the Completed section" hint="Lists, categories and the Inbox show completed tasks at the bottom">
               <Toggle checked={settings.showCompletedInLists} onChange={(v) => update({ showCompletedInLists: v })} />
             </Row>
+            <Row label="Remind me" hint="For tasks with a time and no reminder of their own, while Domaxing is open">
+              <select
+                value={defaultReminder === null ? "off" : String(defaultReminder)}
+                onChange={(e) => update({ defaultReminder: e.target.value === "off" ? null : Number(e.target.value) })}
+                aria-label="Default reminder"
+                className="h-8 rounded-lg border border-line-strong bg-elevated px-2 text-sm outline-none focus:border-accent"
+              >
+                {REMINDER_CHOICES.map((c) => (
+                  <option key={String(c.value)} value={c.value === null ? "off" : String(c.value)}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </Row>
             {!sync.user && <Row label="Notifications" hint={perm === "unsupported" ? "Not supported here. On iPhone, add Domaxing to your Home Screen first." : perm === "denied" ? "Blocked in browser settings" : undefined}>
               {perm === "granted" ? (
-                <span className="flex items-center gap-1 text-sm text-success"><Check className="size-4" /> On</span>
+                <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-1 text-sm text-success"><Check className="size-4" /> On</span>
+                  <Button variant="outline" size="sm" onClick={() => void sendTestNotification()}>Send test</Button>
+                </span>
               ) : (
                 <Button variant="outline" size="sm" disabled={perm === "unsupported" || perm === "denied"} onClick={async () => setPerm(await requestNotificationPermission())}>
                   <Bell className="size-3.5" /> Enable

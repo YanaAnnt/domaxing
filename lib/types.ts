@@ -87,6 +87,8 @@ export interface Settings {
   accent: string; // key of ACCENTS
   weekStartsOn: 0 | 1;
   showCompletedInLists: boolean;
+  /** Minutes before a timed task to remind you (null = off). Missing in settings saved before it existed. */
+  defaultReminder?: number | null;
 }
 
 export type SyncTable = "categories" | "lists" | "tasks";
