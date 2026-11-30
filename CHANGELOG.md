@@ -6,6 +6,10 @@ Every pull request adds its change under **Unreleased**. When a version is tagge
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
+Talk to your assistant. Max, a chat assistant that uses your own Anthropic key, can read your tasks and calendar, brief you on the day and draft tasks you approve. Also: the Week as a time grid, a Completed section, and reminders before timed tasks.
+
 ### Added
 - **End-to-end tests** with Playwright that click through the main flows in a real browser, on a computer-sized and a phone-sized screen: adding a task and reading its date and time from the text, keeping tasks after a reload, completing, editing, deleting with Undo, search, and adding a task from an empty slot in the week. They run against the same static build GitHub Pages serves, in a new CI job on every pull request ([#23](https://github.com/YanaAnnt/domaxing/pull/23)).
 - **Reminders for timed tasks**: a new **Remind me** setting (Settings → Preferences) reminds you at the due time, or 5, 15, 30 or 60 minutes before, for every task that has a time and no reminder of its own. It starts at "At the due time" and can be turned off. Notifications now show the task's name and time instead of "Reminder", have **Done** and **Snooze 10 min** buttons where the system supports them (the installed app on a computer and Android), and reminders that come due together arrive as one notification. A **Send test** button next to Notifications checks that the device shows them ([#22](https://github.com/YanaAnnt/domaxing/pull/22)).
@@ -48,5 +52,6 @@ The first public release.
 - An installable, offline-capable PWA, deployed to GitHub Pages on every push to `main`.
 - A Windows desktop app built with Electron, published as an installer on GitHub Releases.
 
-[Unreleased]: https://github.com/YanaAnnt/domaxing/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/YanaAnnt/domaxing/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/YanaAnnt/domaxing/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/YanaAnnt/domaxing/releases/tag/v1.0.0

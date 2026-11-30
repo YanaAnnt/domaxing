@@ -301,7 +301,7 @@ Domaxing is growing into an **AI assistant you can talk to**: tell it your plans
 - [x] CodeQL security scanning and Dependabot updates ([#2](https://github.com/YanaAnnt/domaxing/pull/2))
 - [x] Public roadmap and changelog ([#6](https://github.com/YanaAnnt/domaxing/pull/6))
 
-**v1.1.0: Talk to your assistant** (in progress)
+**v1.1.0: Talk to your assistant** (shipped)
 - [x] AI settings: paste your own Anthropic key, choose a Claude model, test the connection ([#8](https://github.com/YanaAnnt/domaxing/pull/8))
 - [x] Chat with the assistant, with streamed replies and history saved on your device ([#10](https://github.com/YanaAnnt/domaxing/pull/10))
 - [x] The assistant can read your tasks, today's plan and your calendar ([#11](https://github.com/YanaAnnt/domaxing/pull/11))
@@ -312,7 +312,7 @@ Domaxing is growing into an **AI assistant you can talk to**: tell it your plans
 - [x] Reminders as desktop and browser notifications ([#22](https://github.com/YanaAnnt/domaxing/pull/22))
 - [x] End-to-end tests with Playwright for the main flows, run in CI ([#23](https://github.com/YanaAnnt/domaxing/pull/23))
 
-**v1.2.0: Accounts and sharing**
+**v1.2.0: Accounts and sharing** (next)
 - [ ] Sign in on the live site, so each person sees their own tasks on every device
 - [ ] Share a task with someone who has an account: both of you can edit it and mark it done, and changes show up for both right away
 - [ ] A **Shared** section in the sidebar, with tasks shared with you and tasks you shared
