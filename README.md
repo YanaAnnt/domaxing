@@ -314,7 +314,7 @@ Domaxing is growing into an **AI assistant you can talk to**: tell it your plans
 - [x] End-to-end tests with Playwright for the main flows, run in CI ([#23](https://github.com/YanaAnnt/domaxing/pull/23))
 
 **v1.2.0: Accounts and sharing** (next)
-- [ ] Sign in on the live site, so each person sees their own tasks on every device
+- [x] Sign in on the live site, so each person sees their own tasks on every device ([#27](https://github.com/YanaAnnt/domaxing/pull/27))
 - [ ] Share a task with someone who has an account: both of you can edit it and mark it done, and changes show up for both right away
 - [ ] A **Shared** section in the sidebar, with tasks shared with you and tasks you shared
 

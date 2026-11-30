@@ -7,10 +7,10 @@ Every pull request adds its change under **Unreleased**. When a version is tagge
 ## [Unreleased]
 
 ### Added
-- **Accounts on the live site**: sign in or create a free account from Settings → Sync, and your tasks follow you to every device. Each account sees only its own tasks, and the tasks already on a device move into the account the first time you sign in. Without an account the app still works as before, with everything kept in the browser.
+- **Accounts on the live site**: sign in or create a free account from Settings → Sync, and your tasks follow you to every device. Each account sees only its own tasks, and the tasks already on a device move into the account the first time you sign in. Without an account the app still works as before, with everything kept in the browser ([#27](https://github.com/YanaAnnt/domaxing/pull/27)).
 
 ### Changed
-- Settings shows the real version number instead of a fixed "1.0".
+- Settings shows the real version number instead of a fixed "1.0" ([#27](https://github.com/YanaAnnt/domaxing/pull/27)).
 
 ## [1.1.0] - 2026-11-30
 
