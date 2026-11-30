@@ -77,7 +77,7 @@ The parts I am most proud of, and the problems behind them:
 | **Secrets must never reach the browser** | **Row Level Security** on every table, **column-level grants** that hide OAuth tokens and feed URLs, and all keys stored in **Supabase Vault**, readable only by the service role. |
 | **The code must stay safe after launch** | **CodeQL** scans the app, the edge function and the CI workflows on every pull request and weekly, and **Dependabot** opens grouped update PRs for npm packages and GitHub Actions, which the CI checks like any other change. |
 | **One codebase, three platforms** | The whole frontend exports to **static HTML**. GitHub Actions type-checks, tests and deploys it to GitHub Pages on every push, a service worker makes it an **offline-capable PWA** for iPhone and desktop, and the same build is wrapped by **Electron** into a Windows installer that a tagged release builds and publishes automatically. |
-| **Correctness** | **Vitest** suites cover the planner, timezone/DST handling and the ICS parser. CI type-checks, tests and builds **every pull request** before it can be merged, and runs again before every deploy. TypeScript runs in `strict` mode across the app and the edge function. |
+| **Correctness** | **Vitest** suites cover the planner, timezone/DST handling and the ICS parser, and **Playwright** clicks through the main flows in a real browser on a computer-sized and a phone-sized screen. CI type-checks, tests and builds **every pull request** before it can be merged, and runs again before every deploy. TypeScript runs in `strict` mode across the app and the edge function. |
 
 <br />
 
@@ -188,7 +188,7 @@ flowchart LR
 | Backend | Supabase: Postgres, Row Level Security, Realtime, Auth, Vault, pg_cron, pg_net |
 | Server logic | Supabase Edge Function in Deno: calendar sync, planner, AI, briefings, Web Push |
 | AI | Anthropic Claude with structured outputs, with a rule-based fallback |
-| Testing and CI | Vitest, GitHub Actions on every pull request (type-check, tests, build) |
+| Testing and CI | Vitest, Playwright, GitHub Actions on every pull request (type-check, unit tests, end-to-end tests, build) |
 | Delivery | GitHub Actions → GitHub Pages, installable PWA with a service worker |
 | Desktop | Electron with a private `app://` origin and a sandboxed renderer, packaged by electron-builder into an NSIS installer |
 | Security and maintenance | CodeQL (security-and-quality queries), Dependabot for npm and GitHub Actions |
@@ -217,6 +217,7 @@ Open http://localhost:3000. With no configuration the app starts in **Local Demo
 | `npx tsc -p supabase/functions/tsconfig.json` | Type-check the edge function |
 | `npm test` | Unit tests (Vitest): planner, timezones, ICS parser |
 | `npm run test:watch` | Tests in watch mode while you work |
+| `npm run e2e` | End-to-end tests (Playwright): builds the static site, serves it and clicks through the main flows on a computer and a phone screen. The first time, run `npx playwright install chromium` |
 
 <details>
 <summary><b>☁️ Enable cloud sync, the assistant and push notifications</b></summary>
@@ -265,6 +266,7 @@ supabase/
 electron/
   main.cjs                Desktop shell: app:// protocol, single instance, external links in the browser
 tests/                    Vitest suites: planner, time zones, ICS parser
+e2e/                      Playwright tests: adding, completing, editing, deleting and finding tasks, the week grid
 scripts/
   build-desktop.mjs       Static export + Windows installer
 .github/workflows/        ci.yml: checks every PR · deploy.yml: main → GitHub Pages · release-desktop.yml: tag → Windows installer
@@ -308,9 +310,14 @@ Domaxing is growing into an **AI assistant you can talk to**: tell it your plans
 - [x] A collapsible **Completed** section at the bottom of every list, category and the Inbox ([#18](https://github.com/YanaAnnt/domaxing/pull/18))
 - [x] Week as a time grid: tasks sit at their time, and clicking an empty slot adds a task at that day and hour ([#19](https://github.com/YanaAnnt/domaxing/pull/19))
 - [x] Reminders as desktop and browser notifications ([#22](https://github.com/YanaAnnt/domaxing/pull/22))
-- [ ] End-to-end tests with Playwright for the main flows, run in CI
+- [x] End-to-end tests with Playwright for the main flows, run in CI ([#23](https://github.com/YanaAnnt/domaxing/pull/23))
 
-**v1.2.0: Projects**
+**v1.2.0: Accounts and sharing**
+- [ ] Sign in on the live site, so each person sees their own tasks on every device
+- [ ] Share a task with someone who has an account: both of you can edit it and mark it done, and changes show up for both right away
+- [ ] A **Shared** section in the sidebar, with tasks shared with you and tasks you shared
+
+**v1.3.0: Projects**
 - [ ] Projects for big goals, such as a wedding, a home renovation, starting a business or a project at work, each with a deadline and a progress bar showing what is done and what is left
 - [ ] A project log: notes on what was done and who you spoke to, with each person kept as a contact on the project
 - [ ] Board and table views for a project's tasks (To do / Doing / Done)
@@ -318,7 +325,7 @@ Domaxing is growing into an **AI assistant you can talk to**: tell it your plans
 - [ ] The assistant can plan a project from one sentence, such as "I'm getting married in June", into milestones and tasks you approve
 - [ ] Guest mode: try the assistant through a scripted conversation, no sign-up and no key
 
-**v1.3.0: Training plans**
+**v1.4.0: Training plans**
 - [ ] Paste a training plan as text and preview the schedule it becomes
 - [ ] Upload a plan as a file: text, CSV, PDF or image
 - [ ] Workouts in Today and Week, with reminders and warnings when they clash with your calendar
@@ -326,7 +333,6 @@ Domaxing is growing into an **AI assistant you can talk to**: tell it your plans
 **v2.0.0: Cloud**
 - [ ] Chat in the cloud, with long-term memory and your connected calendars
 - [ ] Reminders pushed from the server, even when the app is closed
-- [ ] The hosted demo connected to its own Supabase project
 - [ ] Lighthouse scores measured in CI and shown in this README
 
 **Later**
@@ -334,7 +340,7 @@ Domaxing is growing into an **AI assistant you can talk to**: tell it your plans
 - A mobile app, with an optional paid plan that includes managed AI
 - A code-signed installer with automatic updates, plus macOS and Linux builds
 - Two-way calendar sync, so approved prep sessions appear in your calendar too
-- Shared lists for families and study groups
+- Shared lists for families and study groups, and inviting people who don't have an account yet by email
 
 <br />
 

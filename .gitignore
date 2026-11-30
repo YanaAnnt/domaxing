@@ -11,3 +11,6 @@ next-env.d.ts
 dist-web
 dist-desktop
 .desktop
+/test-results
+/playwright-report
+.next-e2e
