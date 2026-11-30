@@ -100,7 +100,7 @@ export function SettingsDialog() {
               </div>
             ) : (
               <div className="flex items-center justify-between gap-3 rounded-xl bg-sunken p-4">
-                <p className="text-[13px] text-muted">Sign in to keep your tasks in sync on every device.</p>
+                <p className="text-[13px] leading-relaxed text-muted">Sign in or create a free account to see your tasks on every device. The tasks on this device move into your account.</p>
                 <Button variant="primary" size="sm" onClick={() => useUI.getState().setAuthOpen(true)}>Sign in</Button>
               </div>
             )}
@@ -205,7 +205,7 @@ export function SettingsDialog() {
           </Section>
 
           <div className="flex items-center gap-2 text-xs text-faint">
-            <LogoMark size={16} /> Domaxing 1.0 · {cloudEnabled ? "Cloud sync available" : "Local Demo Mode"}
+            <LogoMark size={16} /> Domaxing {process.env.NEXT_PUBLIC_APP_VERSION} · {cloudEnabled ? "Cloud sync available" : "Local Demo Mode"}
           </div>
         </div>
       </DialogContent>
