@@ -53,7 +53,8 @@ It does the same for flights, interviews, presentations, birthdays and deadlines
 **[Open the live demo →](https://YanaAnnt.github.io/domaxing/)**
 
 - Opens with realistic sample data, so there is something to play with right away.
-- Runs in **Local Demo Mode**: everything stays in your browser, no account, no tracking. (The calendar assistant needs the cloud backend, see [Run it locally](#-run-it-locally).)
+- Works right away without an account: everything stays in your browser, no tracking.
+- **Create a free account** (Settings → Sync → Sign in) to keep your tasks on every device: your computer, your phone and the Windows app all show the same list, and only you can see it.
 - **Prefer a real desktop app?** [Download the Windows installer](https://github.com/YanaAnnt/domaxing/releases/latest). It installs like any other program, with a Start Menu entry and desktop shortcut, and works fully offline. *(The installer is not code-signed yet, so if SmartScreen appears, click **More info → Run anyway**.)*
 - **Or install the web app**: in Chrome or Edge, click the install icon in the address bar. On iPhone, open it in Safari, then Share → *Add to Home Screen*. It launches in its own window and **keeps working offline**.
 
